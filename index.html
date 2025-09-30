@@ -1,0 +1,498 @@
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<style>
+    #melead-form-container {
+        background-color: #f7f7f7;
+        padding: 24px;
+        border-radius: 10px;
+        max-width: 900px;
+        margin: 20px auto;
+        font-family: 'Noto Sans Thai', sans-serif;
+        box-sizing: border-box;
+    }
+
+    .melead-form-title {
+        text-align: center;
+        color: #0775d8;
+        font-size: 18px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+        font-weight: normal;
+        font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    #melead-form-container input[type="text"],
+    #melead-form-container input[type="email"],
+    #melead-form-container select {
+        text-align: left;
+        width: 100%;
+        padding: 12px 22px 12px 15px;
+        font-size: 14px;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        margin-bottom: 16px;
+        background: #fff;
+        min-height: 45px;
+        box-sizing: border-box;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        font-family: 'Noto Sans Thai', sans-serif;
+    }
+
+    #melead-form-container select {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.5' d='M0 0l2 2 2-2'/%3E%3C/svg%3E") no-repeat right 25px center;
+        background-size: 12px 8px;
+        background-color: #fff;
+    }
+
+    #melead-form-container label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+        font-size: 14px;
+        color: #333;
+    }
+
+    .melead-consent-wrapper {
+        display: block;
+        margin-bottom: 18px;
+    }
+
+    .melead-consent-wrapper input[type="checkbox"] {
+        vertical-align: top;
+        margin-top: 4px;
+        margin-right: 6px;
+    }
+
+    .melead-consent-wrapper p {
+        display: inline;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+
+    #melead-form-container .melead-submit-btn {
+        width: 40%;
+        padding: 12px;
+        font-size: 14px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        margin: 12px auto 0 auto;
+        display: block;
+        font-family: 'Noto Sans Thai', sans-serif;
+        text-align: center;
+    }
+
+
+    #melead-form-container .melead-submit-btn:hover {
+        background-color: #0056b3;
+    }
+
+    .melead-toast {
+        width: 50%;
+        max-width: 350px;
+        margin: 10px auto 0 auto;
+        background: #4caf50;
+        color: #fff;
+        padding: 12px 20px;
+        border-radius: 6px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        font-size: 16px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .melead-toast.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .melead-toast.hide {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    .input-error {
+        border: 1px solid red !important;
+    }
+
+    #insuranceExp {
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 18H5V10h14v10z'/%3E%3C/svg%3E") no-repeat right 24px center !important;
+        background-size: 15px 15px !important;
+        background-color: #fff !important;
+        color: #333 !important;
+    }
+
+    @media (max-width: 480px) {
+
+        #melead-form-container select {
+            text-align: left;
+            width: 100%;
+            padding: 12px 22px 12px 15px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 30px;
+            margin-bottom: 16px;
+            background: #fff;
+            min-height: 45px;
+            box-sizing: border-box;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            font-family: 'Noto Sans Thai', sans-serif;
+            color: #333;
+        }
+
+        #melead-form-container select {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.5' d='M0 0l2 2 2-2'/%3E%3C/svg%3E") no-repeat right 25px center;
+            background-size: 12px 8px;
+            background-color: #fff;
+        }
+
+        #insuranceExp {
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 24 24'%3E%3Cpath d='M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7zm12 18H5V10h14v10z'/%3E%3C/svg%3E") no-repeat right 24px center !important;
+            background-size: 15px 15px !important;
+            background-color: #fff !important;
+            color: #333 !important;
+        }
+
+        #melead-form-container {
+            width: calc(100% - 24px);
+            margin: 0 auto;
+            padding: 16px;
+            border-radius: 10px;
+            max-width: none;
+        }
+
+        .melead-form-title {
+            font-size: 18px;
+            margin-bottom: 16px;
+        }
+
+        #melead-form-container .melead-submit-btn {
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        .melead-consent-wrapper {
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .melead-consent-wrapper input[type="checkbox"] {
+            vertical-align: top;
+            margin-top: 5px;
+            margin-right: 6px;
+        }
+
+        .melead-consent-wrapper p {
+            display: inline;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        #melead-form-container .melead-submit-btn {
+            width: 70%;
+            padding: 12px;
+            font-size: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin: 12px auto 0 auto;
+            display: block;
+            font-family: 'Noto Sans Thai', sans-serif;
+            text-align: center;
+        }
+
+
+        #melead-form-container .melead-submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .melead-toast {
+            width: 70%;
+            max-width: 350px;
+            margin: 10px auto 0 auto;
+            background: #4caf50;
+            color: #fff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .melead-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .melead-toast.hide {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+    }
+</style>
+
+<h2 class="melead-form-title">กรุณากรอกข้อมูลของท่าน เพื่อรับข้อเสนอสุดพิเศษ</h2>
+<div id="melead-form-container">
+    <form id="me-lead-form" action="https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8&#038;orgId=00D1e0000008meZ" method="POST" target="hidden_iframe"><input type="hidden" name="oid" value="00D1e0000008meZ" /><input type="hidden" name="lead_source" value="Web Form"><input
+            type="hidden" name="PartnerId__c" value="ME" /><input type="hidden" name="LeadType__c" value="Standard Lead" /><input type="hidden" id="additionalDetails" name="AdditionalDetails__c" /> <input type="hidden" id="consentTimestamp" name="ConsentTimestamp__c" /><input type="hidden"
+            name="LeadSourceDesc__c" value="www.meinsurance.co.th" /><input type="hidden" name="retURL" id="retURL"><input type="hidden" name="debug" value="0">
+        <div>
+            <label>ชื่อ</label><input type="text" name="first_name" maxlength="40">
+        </div>
+        <div>
+            <label>นามสกุล</label><input type="text" name="last_name" maxlength="80">
+        </div>
+        <div>
+            <label>เบอร์ติดต่อ</label><input type="text" name="phone">
+        </div>
+        <div>
+            <label>อีเมล</label><input type="text" name="email" maxlength="100">
+        </div>
+        <div>
+            <label>ประกันที่สนใจ</label><select id="productSelect" name="00NBK000003mCLJ" id="00NBK000003mCLJ">
+                <option>ประกันอุบัติเหตุส่วนบุคคล</option>
+                <option>ประกันภัยโรคมะเร็ง</option>
+                <option>ประกันสุขภาพ</option>
+                <option selected>ประกันรถยนต์ พ.ร.บ.</option>
+                <option>ประกันรถยนต์</option>
+                <option>ประกันภัยบ้าน</option>
+            </select>
+        </div>
+
+        <div id="insurance-exp-container" style="display:none;">
+            <label>วันหมดอายุประกันภัย (กรณีประกันรถยนต์)</label><input type="text" id="insuranceExp" placeholder="วัน/เดือน/ปี">
+        </div>
+
+        <div>
+            <label>เวลาที่สะดวกให้ติดต่อกลับ</label><select id="contactTime" name="contact_time">
+                <option>08:00 - 10:00 น.</option>
+                <option>10:00 - 12:00 น.</option>
+                <option>12:00 - 14:00 น.</option>
+            </select>
+        </div>
+        <label style="margin-top: 20px;">การให้ความยินยอมในการเสนอโปรโมชั่นและผลิตภัณฑ์</label>
+        <div class="melead-consent-wrapper">
+            <input type="checkbox" id="00NBK000003mCUz" name="00NBK000003mCUz" value="true" />
+            <p>
+                ข้าพเจ้า (ผู้เอาประกันภัย/เจ้าของข้อมูล) ตกลงยินยอมให้บริษัทมี อินชัวรันส์ โบรกเกอร์ จำกัด และบริษัท
+                มี อินโนเวชั่น เซอร์วิส จำกัด รวมเรียกว่า (“บริษัท”) จัดเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูล หรือประมวลผลข้อมูลส่วนบุคคลของข้าพเจ้า เพื่อวัตถุประสงค์ในการเข้าทำประกันภัย
+                ที่ข้าพเจ้าได้ให้ไว้ในช่องทางนี้และเพื่อวัตถุประสงค์ในการวิเคราะห์ข้อมูล นำเสนอสิทธิประโยชน์ นำเสนอผลิตภัณฑ์ประกันภัยอื่น หรือรายการส่งเสริมการขายต่าง ๆ รวมถึงแจ้งข่าวสาร
+                ของบริษัทฯ และตกลงยินยอมให้บริษัทฯ เปิดเผยข้อมูลของข้าพเจ้าให้แก่บริษัทประกันภัยและกลุ่มบริษัทในเครือของบริษัทฯ หรือกลุ่มบริษัทที่บริษัทฯ ร่วมลงทุนบริษัทที่ได้รับ
+                มอบหมายให้ทำหน้าที่เป็นผู้ประมวลผลข้อมูลดังกล่าว บริษัทคู่ค้าของบริษัทฯ และพันธมิตรของบริษัทฯ ผู้ให้บริการต่าง ๆ ที่ให้บริการแก่บริษัทฯ รวมถึงหน่วยงานราชการที่บริษัทฯ ขอใช้บริการ และบุคคลอื่นใดที่กฏหมายกำหนด เพื่อวัตถุประสงค์ในการนำเสนอผลิตภัณฑ์ และ/หรือรายการส่งเสริมการขายต่าง ๆ
+                ของบุคคลอื่นนั้นด้วย
+            </p>
+        </div>
+        <p id="consent-error" style="color: red; font-size: 13px; margin: 5px 0 15px 0; display: none;">
+            กรุณาให้ความยินยอมในการเสนอโปรโมชั่นและผลิตภัณฑ์
+        </p>
+
+        <button type="submit" class="melead-submit-btn">ลงทะเบียนรับข้อเสนอพิเศษ</button>
+    </form>
+    <iframe name="hidden_iframe" style="display:none;"></iframe>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const insuranceExp = document.getElementById("insuranceExp");
+            insuranceExp.setAttribute("type", "text");
+            flatpickr("#insuranceExp", {
+                disableMobile: true,
+                dateFormat: "d/m/Y",
+                allowInput: true,
+                locale: "th"
+            });
+            const form = document.getElementById("me-lead-form");
+            const productSelect = document.getElementById("productSelect");
+            const insuranceExpContainer = document.getElementById("insurance-exp-container");
+            const retUrlField = document.getElementById("retURL");
+            const consentCheckbox = document.getElementById("00NBK000003mCUz");
+            const consentError = document.getElementById("consent-error");
+            const requiredFields = ["first_name", "last_name", "phone"];
+            const currentUrl = window.location.origin + window.location.pathname;
+            if (retUrlField) {
+                retUrlField.value = currentUrl;
+            }
+            function toggleInsuranceExp() {
+                const selectedValue = productSelect.value;
+                insuranceExpContainer.style.display =
+                    (selectedValue === "ประกันรถยนต์" || selectedValue === "ประกันรถยนต์ พ.ร.บ.")
+                        ? "block" : "none";
+                if (selectedValue !== "ประกันรถยนต์" && selectedValue !== "ประกันรถยนต์ พ.ร.บ.") {
+                    document.getElementById("insuranceExp").value = "";
+                }
+            }
+            toggleInsuranceExp();
+            productSelect.addEventListener("change", toggleInsuranceExp);
+            function showToast(message) {
+                const oldToast = document.querySelector(".melead-toast");
+                if (oldToast) oldToast.remove();
+                const toast = document.createElement("div");
+                toast.className = "melead-toast";
+                toast.innerText = message;
+                const submitBtn = document.querySelector(".melead-submit-btn");
+                submitBtn.insertAdjacentElement("afterend", toast);
+                setTimeout(() => toast.classList.add("show"), 100);
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                    toast.classList.add("hide");
+                    setTimeout(() => toast.remove(), 500);
+                }, 5000);
+            }
+            function showError(inputEl, message) {
+                inputEl.classList.add("input-error");
+                if (inputEl.nextElementSibling && inputEl.nextElementSibling.classList.contains("error-msg")) {
+                    inputEl.nextElementSibling.textContent = message;
+                    return;
+                }
+                const errorEl = document.createElement("div");
+                errorEl.className = "error-msg";
+                errorEl.style.color = "red";
+                errorEl.style.fontSize = "13px";
+                errorEl.style.marginTop = "-10px";
+                errorEl.style.marginBottom = "10px";
+                errorEl.textContent = message;
+                inputEl.insertAdjacentElement("afterend", errorEl);
+            }
+            function hideError(inputEl) {
+                inputEl.classList.remove("input-error");
+                if (inputEl.nextElementSibling && inputEl.nextElementSibling.classList.contains("error-msg")) {
+                    inputEl.nextElementSibling.remove();
+                }
+            }
+            function validateField(inputEl) {
+                const name = inputEl.getAttribute("name");
+                const value = inputEl.value.trim();
+                const THAI = "[\\u0E01-\\u0E2E\\u0E30-\\u0E3A\\u0E40-\\u0E4E\\u0E2F]+";
+                const LATIN_WORD = "[A-Za-z]+(?:[-\\u2019'][A-Za-z]+)*";
+                const INITIAL = "[A-Za-z]\\.";
+                const TOKEN = "(?:" + THAI + "|" + LATIN_WORD + "|" + INITIAL + ")";
+                const FULL_PATTERN = "^(?:" + TOKEN + ")(?: (?:" + TOKEN + "))*$";
+                const nameRegex = new RegExp(FULL_PATTERN);
+                if (requiredFields.includes(name) && !value) {
+                    showError(inputEl, "กรุณากรอก");
+                    return false;
+                }
+                if (name === "phone") {
+                    const phonePattern = /^(?!0{10})0\d{9}$/;
+                    if (!phonePattern.test(value)) {
+                        showError(inputEl, "กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง");
+                        return false;
+                    }
+                }
+                if (name === "email") {
+                    if (!value) {
+                        hideError(inputEl);
+                        return true;
+                    }
+                    const emailPattern = /^(?!\.)(?!.*\.\.)[A-Za-z0-9._+\-]+@[A-Za-z0-9\-]+(\.[A-Za-z0-9\-]+)+$/;
+                    if (!emailPattern.test(value)) {
+                        showError(inputEl, "กรุณากรอกอีเมลให้ถูกต้อง");
+                        return false;
+                    }
+                }
+                if (name === "first_name") {
+                    if (value !== value.trim() || value.indexOf("  ") !== -1 || !nameRegex.test(value)) {
+                        showError(inputEl, "กรุณากรอกชื่อให้ถูกต้อง");
+                        return false;
+                    }
+                }
+                if (name === "last_name") {
+                    if (value !== value.trim() || value.indexOf("  ") !== -1 || !nameRegex.test(value)) {
+                        showError(inputEl, "กรุณากรอกนามสกุลให้ถูกต้อง");
+                        return false;
+                    }
+                }
+                hideError(inputEl);
+                return true;
+            }
+            requiredFields.forEach(fieldName => {
+                const inputEl = form.querySelector(`[name="${fieldName}"]`);
+                if (inputEl) {
+                    inputEl.addEventListener("input", function () {
+                        validateField(inputEl);
+                    });
+                    inputEl.addEventListener("blur", function () {
+                        validateField(inputEl);
+                    });
+                }
+            });
+            const emailEl = form.querySelector('[name="email"]');
+            if (emailEl) {
+                emailEl.addEventListener("input", function () {
+                    validateField(emailEl);
+                });
+                emailEl.addEventListener("blur", function () {
+                    validateField(emailEl);
+                });
+            }
+            consentCheckbox.addEventListener("change", function () {
+                if (consentCheckbox.checked) {
+                    consentError.style.display = "none";
+                }
+            });
+            form.addEventListener("submit", function (e) {
+                let hasError = false;
+                requiredFields.forEach(fieldName => {
+                    const inputEl = form.querySelector(`[name="${fieldName}"]`);
+                    if (inputEl && !validateField(inputEl)) {
+                        hasError = true;
+                    }
+                });
+                consentError.style.display = "none";
+                if (!consentCheckbox.checked) {
+                    consentError.style.display = "block";
+                    hasError = true;
+                }
+                if (hasError) {
+                    e.preventDefault();
+                    return false;
+                }
+                const dateValue = document.getElementById("insuranceExp").value;
+                let dateFormatted = "";
+                if (dateValue) {
+                    const parts = dateValue.split("/");
+                    const yearBE = parseInt(parts[2]) + 543;
+                    dateFormatted = [parts[0], parts[1], yearBE].join("/");
+                }
+                const timeValue = document.getElementById("contactTime").value;
+                let concatString = `เวลาที่สะดวกให้ติดต่อกลับ: ${timeValue}`;
+                if (dateFormatted) {
+                    concatString += ` / วันหมดอายุประกันภัยรถยนต์: ${dateFormatted}`;
+                }
+                const now = new Date();
+                const day = String(now.getDate()).padStart(2, "0");
+                const month = String(now.getMonth() + 1).padStart(2, "0");
+                const yearBE = now.getFullYear() + 543;
+                const hours = String(now.getHours()).padStart(2, "0");
+                const minutes = String(now.getMinutes()).padStart(2, "0");
+                const timestamp = `${day}/${month}/${yearBE} ${hours}:${minutes}`;
+                document.getElementById("additionalDetails").value = concatString;
+                document.getElementById("consentTimestamp").value = timestamp;
+                showToast("✅ เราได้รับข้อมูลแล้ว จะรีบติดต่อกลับตามเวลาที่ระบุ");
+                setTimeout(() => {
+                    form.reset();
+                    toggleInsuranceExp();
+                }, 500);
+            });
+        });
+    </script>
+</div>
